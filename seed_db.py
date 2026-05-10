@@ -127,7 +127,7 @@ projects = [
     ("Châssis Bois Restaurant Contemporain",
      "Pose de nouveaux châssis bois sur restaurant avec design contemporain et vitrages grand format pour une visibilité maximale.",
      "bois",
-     "/static/images/bois/bois6_avant.jpeg", "/static/images/bois/bois6_apres.jpeg",
+     "/static/images/bois/bois6_avant.JPG", "/static/images/bois/bois6_apres.jpeg",
      "Belgique", 2024),
 
     ("Rénovation Baie Vitrée Bois",
