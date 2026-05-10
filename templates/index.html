@@ -1,0 +1,213 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        <div class="hero-grain"></div>
+    </div>
+    <div class="hero-inner">
+        <div class="hero-badge reveal">
+            <span class="badge-dot"></span>
+            Experts certifiés — toute la Belgique
+        </div>
+        <h1 class="hero-title reveal reveal-delay-1">
+            Vos châssis,<br>
+            <em>transformés.</em>
+        </h1>
+        <p class="hero-sub reveal reveal-delay-2">
+            Fenêtres, portes, volets, bardage et portails — nous donnons une seconde vie à votre habitat avec des matériaux haut de gamme et un savoir-faire artisanal.
+        </p>
+        <div class="hero-actions reveal reveal-delay-3">
+            <a href="{{ url_for('realisations') }}" class="btn btn-primary">Voir nos réalisations</a>
+            <a href="{{ url_for('contact') }}" class="btn btn-outline">Devis gratuit</a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4">
+            <div class="stat">
+                <span class="stat-num" data-target="250">0</span><span>+</span>
+                <span class="stat-label">Projets réalisés</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num" data-target="25">0</span><span> ans</span>
+                <span class="stat-label">D'expérience</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+                <span class="stat-num" data-target="98">0</span><span>%</span>
+                <span class="stat-label">Clients satisfaits</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span>Découvrir</span>
+        <div class="scroll-line"></div>
+    </div>
+</section>
+
+<!-- AVANT / APRÈS SHOWCASE -->
+<section class="showcase">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Nos Réalisations</span>
+            <h2>Avant <span class="accent">→</span> Après</h2>
+            <p>Glissez pour comparer chaque transformation</p>
+        </div>
+
+        {% if projects %}
+        <div class="projects-grid">
+            {% for project in projects %}
+            <article class="project-card reveal">
+                <div class="card-compare">
+                    <div class="compare-wrapper">
+                        <img class="img-before" src="{{ project.before_image }}" alt="Avant — {{ project.title }}">
+                        <img class="img-after" src="{{ project.after_image }}" alt="Après — {{ project.title }}">
+                        <span class="img-label before-label">Avant</span>
+                        <span class="img-label after-label">Après</span>
+                        <button class="toggle-btn" onclick="toggleCompare(this)">Voir Après →</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">
+                        <span class="card-location">{{ project.location }}</span>
+                    </div>
+                    <h3 class="card-title">{{ project.title }}</h3>
+                    <p class="card-desc">{{ project.description[:100] }}...</p>
+                    <a href="{{ url_for('projet', id=project.id) }}" class="card-link">
+                        Voir le projet <span>→</span>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="center-action">
+            <a href="{{ url_for('realisations') }}" class="btn btn-primary">Toutes nos réalisations</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<section class="services-strip">
+    <div class="container">
+        <div class="section-header light">
+            <span class="section-tag">Ce que nous faisons</span>
+            <h2>Nos domaines d'expertise</h2>
+        </div>
+        <div class="services-row">
+            <div class="service-item reveal">
+                <div class="service-icon">
+                    <img src="/static/images/icons/fenetres.svg" alt="Fenêtres" onerror="this.style.display='none'">
+                </div>
+                <h3>Fenêtres & Châssis</h3>
+                <p>PVC, aluminium ou bois — tous styles et dimensions, avec pose incluse.</p>
+            </div>
+            <div class="service-item reveal reveal-delay-1">
+                <div class="service-icon">
+                    <img src="/static/images/icons/portes.svg" alt="Portes" onerror="this.style.display='none'">
+                </div>
+                <h3>Portes d'Entrée</h3>
+                <p>Sécurité renforcée, design contemporain, isolation thermique et phonique.</p>
+            </div>
+            <div class="service-item reveal reveal-delay-2">
+                <div class="service-icon">
+                    <img src="/static/images/icons/volets.svg" alt="Volets" onerror="this.style.display='none'">
+                </div>
+                <h3>Volets & Screens</h3>
+                <p>Protection solaire motorisée ou manuelle, intégrée à votre façade.</p>
+            </div>
+            <div class="service-item reveal reveal-delay-3">
+                <div class="service-icon">
+                    <img src="/static/images/icons/bardage.svg" alt="Bardage" onerror="this.style.display='none'">
+                </div>
+                <h3>Bardage</h3>
+                <p>Habillage de façade en composite ou aluminium, isolation et esthétique.</p>
+            </div>
+            <div class="service-item reveal reveal-delay-4">
+                <div class="service-icon">
+                    <img src="/static/images/icons/portail.svg" alt="Portails" onerror="this.style.display='none'">
+                </div>
+                <h3>Portails</h3>
+                <p>Coulissants ou battants, motorisés, sur mesure en aluminium ou acier.</p>
+            </div>
+            <div class="service-item reveal reveal-delay-4">
+                <div class="service-icon">
+                    <img src="/static/images/icons/boite.svg" alt="Boîtes aux lettres" onerror="this.style.display='none'">
+                </div>
+                <h3>Boîtes aux Lettres</h3>
+                <p>Design en aluminium laqué, encastrées ou en applique, normes belges.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+    <div class="container why-inner">
+        <div class="why-image reveal">
+            <div class="why-img-wrap">
+                <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700" alt="Artisan châssis">
+                <div class="why-badge-float">
+                    <strong>15 ans</strong>
+                    <span>de garantie</span>
+                </div>
+            </div>
+        </div>
+        <div class="why-content reveal reveal-delay-1">
+            <span class="section-tag">Pourquoi nous choisir</span>
+            <h2>Un savoir-faire reconnu, une qualité garantie</h2>
+            <ul class="why-list">
+                <li>
+                    <div class="why-check">✓</div>
+                    <div>
+                        <strong>Matériaux certifiés</strong>
+                        <p>Nous travaillons uniquement avec des fournisseurs européens agréés pour des performances thermiques optimales.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="why-check">✓</div>
+                    <div>
+                        <strong>Devis transparent</strong>
+                        <p>Pas de mauvaise surprise — chaque poste est détaillé avant le début des travaux.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="why-check">✓</div>
+                    <div>
+                        <strong>Pose soignée & rapide</strong>
+                        <p>Nos équipes expérimentées minimisent les nuisances et respectent les délais convenus.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="why-check">✓</div>
+                    <div>
+                        <strong>SAV & garantie</strong>
+                        <p>Suivi post-installation et garantie pièces & main d'œuvre jusqu'à 15 ans.</p>
+                    </div>
+                </li>
+            </ul>
+            <a href="{{ url_for('contact') }}" class="btn btn-primary">Demander un devis</a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+    <div class="container">
+        <div class="cta-band-inner">
+            <div>
+                <h2>Prêt à rénover vos châssis ?</h2>
+                <p>Contactez-nous pour un devis gratuit et sans engagement sous 48h.</p>
+            </div>
+            <div class="cta-band-actions">
+                <a href="tel:+32477130211" class="btn btn-white">Appeler</a>
+                <a href="{{ url_for('contact') }}" class="btn btn-outline-white">Formulaire de contact</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

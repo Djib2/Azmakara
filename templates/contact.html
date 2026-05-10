@@ -1,0 +1,234 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact & Devis — AzMakara{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <span class="section-tag">Devis Gratuit</span>
+        <h1>Contactez-nous</h1>
+        <p>Réponse garantie sous 48h ouvrables</p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container contact-inner">
+        <div class="contact-info">
+            <h2>Parlons de votre projet</h2>
+            <p>Que ce soit pour un simple remplacement de vitre ou une rénovation complète, nous sommes là pour vous conseiller et établir un devis personnalisé.</p>
+
+            <div class="contact-cards">
+
+    <div class="contact-card">
+        <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+        </div>
+        <div>
+            <strong>Téléphone</strong>
+            <a href="tel:+32477130211">+32 477 130 211</a>
+        </div>
+    </div>
+
+    <div class="contact-card">
+        <div class="contact-card-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+            </svg>
+        </div>
+        <div>
+            <strong>Secrétariat</strong>
+            <a href="tel:+32479492404">+32 479 492 404</a>
+        </div>
+    </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    </div>
+                    <div>
+                        <strong>Email</strong>
+                        <a href="mailto:info@azmakara.com">info@azmakara.com</a>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    </div>
+                    <div>
+                        <strong>Zone d'intervention</strong>
+                        <span>Disponible dans toute la Belgique</span>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-card-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <div>
+                        <strong>Horaires</strong>
+                        <span>Lun–Ven 8h–18h</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contact-form-wrap">
+            <form id="contactForm" class="contact-form" novalidate enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="name">Nom complet *</label>
+                    <input type="text" id="name" name="name" required placeholder="Jean Dupont" autocomplete="name" inputmode="text">
+                    <span class="field-error" id="nameError"></span>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required placeholder="jean@exemple.be" autocomplete="email" inputmode="email">
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Téléphone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+32 477 130 211" autocomplete="tel" inputmode="tel">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Décrivez votre projet *</label>
+                    <textarea id="message" name="message" required rows="5" placeholder="Ex : Je souhaite remplacer 3 fenêtres au premier étage par du double vitrage PVC..."></textarea>
+                    <span class="field-error" id="messageError"></span>
+                </div>
+                <div class="form-group">
+                    <label for="files">Photos ou documents (facultatif)</label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                        <p>Glissez vos fichiers ici ou <span class="file-browse">parcourir</span></p>
+                        <small>JPG, PNG, PDF — max 10 Mo par fichier</small>
+                        <input type="file" id="files" name="files" multiple accept=".jpg,.jpeg,.png,.pdf" style="display:none">
+                    </div>
+                    <div id="fileList" class="file-list"></div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+                    <span>Envoyer ma demande</span>
+                </button>
+            </form>
+            <div id="formSuccess" class="form-success" style="display:none">
+                <div class="success-icon">✓</div>
+                <h3>Message envoyé !</h3>
+                <p>Nous vous recontacterons sous 48h ouvrables.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+const nameInput = document.getElementById('name');
+const emailInput = document.getElementById('email');
+const messageInput = document.getElementById('message');
+const filesInput = document.getElementById('files');
+const fileUploadArea = document.getElementById('fileUploadArea');
+const fileList = document.getElementById('fileList');
+
+// ── Drag & drop ────────────────────────────────────────────
+fileUploadArea.addEventListener('click', () => filesInput.click());
+fileUploadArea.addEventListener('dragover', (e) => { e.preventDefault(); fileUploadArea.classList.add('drag-over'); });
+fileUploadArea.addEventListener('dragleave', () => fileUploadArea.classList.remove('drag-over'));
+fileUploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    fileUploadArea.classList.remove('drag-over');
+    const dt = new DataTransfer();
+    [...(filesInput.files || []), ...e.dataTransfer.files].forEach(f => dt.items.add(f));
+    filesInput.files = dt.files;
+    renderFileList();
+});
+filesInput.addEventListener('change', renderFileList);
+
+function renderFileList() {
+    fileList.innerHTML = '';
+    [...filesInput.files].forEach((f, i) => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.innerHTML = `<span>${f.name} <small>(${(f.size/1024/1024).toFixed(1)} Mo)</small></span>
+            <button type="button" onclick="removeFile(${i})">✕</button>`;
+        fileList.appendChild(item);
+    });
+}
+
+function removeFile(index) {
+    const dt = new DataTransfer();
+    [...filesInput.files].forEach((f, i) => { if (i !== index) dt.items.add(f); });
+    filesInput.files = dt.files;
+    renderFileList();
+}
+
+// ── Interdire chiffres dans le nom ─────────────────────────
+nameInput.addEventListener('input', () => { nameInput.value = nameInput.value.replace(/[0-9]/g, ''); });
+nameInput.addEventListener('keydown', (e) => { if (e.key >= '0' && e.key <= '9') e.preventDefault(); });
+
+// ── Validation ─────────────────────────────────────────────
+function showError(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.style.display = msg ? 'block' : 'none';
+}
+
+function validate() {
+    let ok = true;
+    if (!nameInput.value.trim()) { showError('nameError', 'Veuillez entrer votre nom.'); ok = false; }
+    else showError('nameError', '');
+    if (!emailInput.value.trim() || !emailInput.value.includes('@')) { showError('emailError', 'Adresse email invalide.'); ok = false; }
+    else showError('emailError', '');
+    if (!messageInput.value.trim()) { showError('messageError', 'Veuillez décrire votre projet.'); ok = false; }
+    else showError('messageError', '');
+    return ok;
+}
+
+// ── Envoi ──────────────────────────────────────────────────
+document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.querySelector('span').textContent = 'Envoi en cours...';
+    btn.disabled = true;
+
+    const formData = new FormData(e.target);
+    try {
+        const res = await fetch('/contact', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data.success) {
+            document.getElementById('contactForm').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'flex';
+        }
+    } catch {
+        btn.querySelector('span').textContent = 'Envoyer ma demande';
+        btn.disabled = false;
+    }
+});
+</script>
+
+<style>
+.file-upload-area {
+    border: 2px dashed #d0c9b8;
+    border-radius: 10px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    color: #888;
+}
+.file-upload-area:hover, .file-upload-area.drag-over {
+    border-color: #b8a06a;
+    background: #faf8f3;
+}
+.file-upload-area svg { margin: 0 auto 8px; display: block; opacity: 0.5; }
+.file-browse { color: #b8a06a; text-decoration: underline; cursor: pointer; }
+.file-list { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.file-item { display: flex; justify-content: space-between; align-items: center; background: #f5f3ee; border-radius: 6px; padding: 6px 12px; font-size: 0.88rem; }
+.file-item button { background: none; border: none; cursor: pointer; color: #999; font-size: 1rem; }
+.file-item button:hover { color: #c0392b; }
+</style>
+{% endblock %}

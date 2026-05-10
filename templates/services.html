@@ -1,0 +1,171 @@
+{% extends 'base.html' %}
+
+{% block title %}Nos Services — AzMakara{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <span class="section-tag">Expertise</span>
+        <h1>Nos Services</h1>
+        <p>De la consultation au SAV, un accompagnement complet — partout en Belgique</p>
+    </div>
+</section>
+
+<section class="services-detail">
+    <div class="container">
+
+        <div class="service-block reveal">
+            <div class="service-block-img">
+                <img src="/static/images/services/fenetres.jpg" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700'" alt="Fenêtres">
+            </div>
+            <div class="service-block-content">
+                <h2>Fenêtres & Châssis</h2>
+                <p>Du simple vitrage à la fenêtre triple vitrage haute performance, nous posons tous types de châssis en PVC, aluminium ou bois selon vos goûts et votre budget.</p>
+                <ul class="service-features">
+                    <li>Double & triple vitrage</li>
+                    <li>PVC, aluminium, bois</li>
+                    <li>Toutes dimensions sur mesure</li>
+                    <li>Couleurs & finitions au choix</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+
+        <div class="service-block reveal">
+            <div class="service-block-img">
+                <img src="/static/images/services/volets.jpg" onerror="this.src='https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=700'" alt="Volets">
+            </div>
+            <div class="service-block-content">
+                <h2>Volets & Screens</h2>
+                <p>Protection solaire et thermique avec nos volets roulants et screens extérieurs. Motorisés ou manuels, ils s'intègrent parfaitement à votre façade.</p>
+                <ul class="service-features">
+                    <li>Volets roulants aluminium</li>
+                    <li>Screens solaires extérieurs</li>
+                    <li>Motorisation domotique</li>
+                    <li>Toutes couleurs disponibles</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+
+        <div class="service-block reverse reveal">
+            <div class="service-block-img">
+                <img src="/static/images/bardage/bardage1_apres.jpeg" onerror="this.src='https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700'" alt="Bardage">
+            </div>
+            <div class="service-block-content">
+                <h2>Bardage</h2>
+                <p>Habillage de façade en composite, aluminium ou bois. Le bardage protège et embellit votre maison tout en améliorant l'isolation thermique par l'extérieur.</p>
+                <ul class="service-features">
+                    <li>Composite, alu, bois</li>
+                    <li>Isolation thermique par l'extérieur</li>
+                    <li>Pose rapide et soignée</li>
+                    <li>Large choix de coloris</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+
+        <div class="service-block reveal">
+            <div class="service-block-img">
+                <img src="/static/images/portail/portail1_apres.jpeg" onerror="this.src='https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700'" alt="Portail">
+            </div>
+            <div class="service-block-content">
+                <h2>Portails</h2>
+                <p>Portails coulissants ou battants en aluminium ou acier. Sur mesure, motorisés si souhaité, pour une entrée sécurisée et élégante.</p>
+                <ul class="service-features">
+                    <li>Coulissant ou battant</li>
+                    <li>Aluminium ou acier</li>
+                    <li>Motorisation avec télécommande</li>
+                    <li>Sur mesure</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+
+        <div class="service-block reverse reveal">
+            <div class="service-block-img">
+                <img src="/static/images/boite/boite1_apres.jpeg" onerror="this.src='https://images.unsplash.com/photo-1600607687939-ce8a6d90c1b3?w=700'" alt="Boîte aux lettres">
+            </div>
+            <div class="service-block-content">
+                <h2>Boîtes aux Lettres</h2>
+                <p>Boîtes aux lettres design en aluminium, encastrées ou en applique. Un détail qui fait toute la différence pour votre entrée et la valorisation de votre bien.</p>
+                <ul class="service-features">
+                    <li>Aluminium laqué</li>
+                    <li>Encastrée ou en applique</li>
+                    <li>Normes postales belges</li>
+                    <li>Nombreux coloris</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+
+        <div class="service-block reveal">
+            <div class="service-block-img">
+                <img src="/static/images/porte_bois/porte_bois1_apres.jpg" onerror="this.src='https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=700'" alt="Porte en bois">
+            </div>
+            <div class="service-block-content">
+                <h2>Portes en Bois</h2>
+                <p>Rénovation et remplacement de portes d'entrée en bois sur mesure. Menuiserie traditionnelle avec finitions modernes — blanc, anthracite ou teinte personnalisée selon vos souhaits.</p>
+                <ul class="service-features">
+                    <li>Fabrication sur mesure</li>
+                    <li>Bois massif</li>
+                    <li>Toutes finitions & couleurs</li>
+                    <li>Isolation thermique & phonique</li>
+                </ul>
+                <a href="{{ url_for('contact') }}" class="btn btn-primary">Demander un devis</a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="process">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-tag">Comment ça marche</span>
+            <h2>Notre processus en 4 étapes</h2>
+        </div>
+        <div class="steps">
+            <div class="step reveal">
+                <div class="step-num">01</div>
+                <h3>Prise de contact</h3>
+                <p>Appelez-nous ou remplissez le formulaire. Nous vous rappelons sous 24h.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step reveal reveal-delay-1">
+                <div class="step-num">02</div>
+                <h3>Visite & Devis</h3>
+                <p>Un technicien se déplace chez vous gratuitement pour mesurer et conseiller.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step reveal reveal-delay-2">
+                <div class="step-num">03</div>
+                <h3>Fabrication</h3>
+                <p>Vos éléments sont fabriqués sur mesure dans nos ateliers partenaires.</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step reveal reveal-delay-3">
+                <div class="step-num">04</div>
+                <h3>Livraison & Pose</h3>
+                <p>Installation soignée par nos équipes, nettoyage et réception inclus.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="container">
+        <div class="cta-band-inner">
+            <div>
+                <h2>Demandez votre devis gratuit</h2>
+                <p>Sans engagement — disponible dans toute la Belgique.</p>
+            </div>
+            <div class="cta-band-actions">
+                <a href="{{ url_for('contact') }}" class="btn btn-white">Nous contacter</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

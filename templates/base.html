@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ChassisExpert — Rénovation & Menuiserie{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+    <div class="nav-inner">
+        <a href="{{ url_for('index') }}" class="nav-logo">
+            <span class="logo-icon">⬡</span>
+            <span class="logo-text">Chassis<strong>Expert</strong></span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">Accueil</a></li>
+            <li><a href="{{ url_for('services') }}" class="nav-link {% if request.endpoint == 'services' %}active{% endif %}">Services</a></li>
+            <li><a href="{{ url_for('realisations') }}" class="nav-link {% if request.endpoint in ['realisations','projet'] %}active{% endif %}">Réalisations</a></li>
+            <li><a href="{{ url_for('contact') }}" class="nav-link nav-cta {% if request.endpoint == 'contact' %}active{% endif %}">Devis Gratuit</a></li>
+        </ul>
+    </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="logo-icon">⬡</span>
+            <span class="logo-text">Chassis<strong>Expert</strong></span>
+            <p>Expert en menuiserie et rénovation de châssis. Disponible dans toute la Belgique.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Navigation</h4>
+            <ul>
+                <li><a href="{{ url_for('index') }}">Accueil</a></li>
+                <li><a href="{{ url_for('services') }}">Services</a></li>
+                <li><a href="{{ url_for('realisations') }}">Réalisations</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Contact</h4>
+            <p>📞 +32 477 130 211</p>
+            <p>✉️ info@azmakara.com</p>
+            <p>📍 Toute la Belgique</p>
+            <div class="footer-hours">
+                <p>Lun–Ven : 8h–18h</p>
+                </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 ChassisExpert — Tous droits réservés</p>
+        <p>Numéro d'entreprise : BE 0XXX.XXX.XXX</p>
+    </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

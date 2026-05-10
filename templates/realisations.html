@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}Nos Réalisations — AzMakara{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-inner">
+        <span class="section-tag">Portfolio</span>
+        <h1>Nos Réalisations</h1>
+        <p>Découvrez nos transformations avant / après en glissant sur chaque photo</p>
+    </div>
+</section>
+
+<section class="realisations-section">
+    <div class="container">
+        <!-- FILTERS -->
+        <div class="filters">
+            <a href="{{ url_for('realisations') }}" class="filter-btn {% if not category %}active{% endif %}">Tous</a>
+            <a href="{{ url_for('realisations', category='alu') }}" class="filter-btn {% if category == 'alu' %}active{% endif %}">Aluminium</a>
+            <a href="{{ url_for('realisations', category='bois') }}" class="filter-btn {% if category == 'bois' %}active{% endif %}">Bois</a>
+            <a href="{{ url_for('realisations', category='pvc') }}" class="filter-btn {% if category == 'pvc' %}active{% endif %}">PVC</a>
+            <a href="{{ url_for('realisations', category='bardage') }}" class="filter-btn {% if category == 'bardage' %}active{% endif %}">Bardage</a>
+            <a href="{{ url_for('realisations', category='portail') }}" class="filter-btn {% if category == 'portail' %}active{% endif %}">Portails</a>
+            <a href="{{ url_for('realisations', category='boite') }}" class="filter-btn {% if category == 'boite' %}active{% endif %}">Boîtes aux lettres</a>
+            <a href="{{ url_for('realisations', category='porte_bois') }}" class="filter-btn {% if category == 'porte_bois' %}active{% endif %}">Portes en bois</a>
+        </div>
+
+        {% if projects %}
+        <div class="projects-grid">
+            {% for project in projects %}
+            <article class="project-card reveal">
+                <div class="card-compare">
+                    <div class="compare-wrapper">
+                        <img class="img-before" src="{{ project.before_image }}" alt="Avant — {{ project.title }}">
+                        <img class="img-after" src="{{ project.after_image }}" alt="Après — {{ project.title }}">
+                        <span class="img-label before-label">Avant</span>
+                        <span class="img-label after-label">Après</span>
+                        <button class="toggle-btn" onclick="toggleCompare(this)">Voir Après →</button>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-meta">
+                        <span class="card-location">{{ project.location }}</span>
+                    </div>
+                    <h3 class="card-title">{{ project.title }}</h3>
+                    <p class="card-desc">{{ project.description[:120] }}...</p>
+                    <a href="{{ url_for('projet', id=project.id) }}" class="card-link">Voir le détail <span>→</span></a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>Aucun projet dans cette catégorie pour l'instant.</p>
+            <a href="{{ url_for('realisations') }}" class="btn btn-primary">Voir tous les projets</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="container">
+        <div class="cta-band-inner">
+            <div>
+                <h2>Un projet similaire en tête ?</h2>
+                <p>Obtenez votre devis personnalisé gratuitement et sans engagement.</p>
+            </div>
+            <div class="cta-band-actions">
+                <a href="{{ url_for('contact') }}" class="btn btn-white">Demander un devis</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
